@@ -1,0 +1,5 @@
+{
+  "name": "TALK2CAMPUS AI",
+  "description": "An intelligent, automated college inquiry system powered by Gemini AI, featuring multilingual support, voice interaction, and an admin analytics dashboard.",
+  "requestFramePermissions": ["microphone"]
+}

@@ -1,0 +1,33 @@
+Hello! GTU mein admission process thoda structured hai, but tension mat lo, main sab detail mein samjha deta hoon. Aap kaunse course mein interested hain? B.Tech, MBA, ya MCA? 🤔
+
+Admission process course ke hisaab se change hota hai. Yahan main general steps aur important portals batata hoon jo aapko pata hone chahiye:
+
+### GTU Admission Process Overview
+
+**1. B.Tech / Diploma Admissions (Engineering Courses):**
+
+*   **Entrance Exam:** Sabse pehle aapko **GUJCET** ya **JEE Main** ka score chahiye hoga.
+*   **Qualifying Marks:** General category ke liye GUJCET mein minimum 40% marks required hote hain, but top branches mein cutoff kaafi upar jaata hai (sometimes 90+ percentile bhi lagta hai!).
+*   **Counseling:** Admission purely **ACPC (Admission Committee for Professional Courses)** ke through hota hai. Aapko **acpc.gujarat.gov.in** par register karna hoga.
+*   **Selection:** Merit list ke basis par aap college aur branch choose karte hain.
+
+**2. MBA Admissions:**
+
+*   **Entrance Exam:** Aapko **CMAT, GMAT,** ya **ATMA** score submit karna hoga. GTU ka apna entrance exam bhi accept hota hai.
+*   **Counseling:** MBA seats ke liye bhi counseling **ACPC portal** ke through hi fill ki jaati hai.
+
+**3. MCA Admissions:**
+
+*   **Eligibility:** Graduation mein Mathematics subject hona compulsory hai.
+*   **Entrance Exam:** Aapko **ACPC MCA entrance exam** qualify karna hoga.
+
+**Important Portals to Remember:**
+
+| Portal Name | Website | Purpose |
+| :--- | :--- | :--- |
+| **ACPC** | acpc.gujarat.gov.in | Admission Counseling & Seat Allotment |
+| **GTU Student Portal** | students.gtu.ac.in | Enrollment, Results, Fee Payment (After Admission) |
+
+Agar aapko koi specific course jaise B.Tech CSE ya MBA mein kitna cutoff lagta hai, woh jaanna ho toh please bataiye! Main uski bhi detail de sakta hoon. 😊
+
+Admission helpline bhi hai: **1800-233-5023** (toll-free) agar koi technical issue aaye toh.

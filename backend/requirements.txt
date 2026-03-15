@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+motor
+bcrypt
+pytz
+sentence-transformers
+torch
+numpy
+google-generativeai
