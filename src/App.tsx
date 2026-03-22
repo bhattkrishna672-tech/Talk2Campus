@@ -762,53 +762,65 @@ export default function App() {
               className="flex-1 overflow-y-auto"
             >
               {/* Admin Header Banner */}
-              <div className="bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-700 px-6 py-5 flex items-center justify-between">
-                <div>
-                  <h2 className="text-white font-bold text-xl tracking-tight">Admin Console</h2>
-                  <p className="text-white/60 text-xs mt-0.5">Manage content, track analytics & monitor chatbot</p>
+              <div className="bg-gradient-to-r from-violet-700 via-indigo-700 to-purple-800 px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 shadow-lg">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20">
+                      <LayoutDashboard className="text-white" size={20} />
+                    </div>
+                    <h2 className="text-white font-black text-2xl tracking-tight">Admin Console</h2>
+                  </div>
+                  <p className="text-white/60 text-sm font-medium">GTU Campus Intelligence Management System</p>
                 </div>
-                <div className="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-3 py-2">
-                  <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                  <span className="text-white text-xs font-semibold">Live</span>
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl px-4 py-2">
+                    <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_8px_#34d399]" />
+                    <span className="text-emerald-400 text-xs font-black uppercase tracking-wider">System Live</span>
+                  </div>
+                  <div className="h-10 w-px bg-white/10 hidden md:block" />
+                  <div className="text-right hidden sm:block">
+                    <p className="text-[10px] font-black text-white/30 uppercase tracking-widest">Logged in as</p>
+                    <p className="text-white font-bold text-sm leading-none">Administrator</p>
+                  </div>
                 </div>
               </div>
 
-              <div className="p-6 space-y-6">
+              <div className="p-8 space-y-8 bg-[#FDFDFF]/50 backdrop-blur-2xl min-h-screen">
                 {/* Sub-nav Tabs */}
-                <div className="flex gap-2 flex-wrap bg-white p-1.5 rounded-2xl shadow-sm border border-black/5 w-fit">
+                <div className="flex gap-1.5 flex-wrap bg-white/80 backdrop-blur-md p-1.5 rounded-2xl shadow-xl shadow-black/5 border border-black/5 w-fit">
                   {[
-                    { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-                    { id: 'faqs', label: 'FAQs', icon: BookOpen },
-                    { id: 'admissions', label: 'Admissions', icon: GraduationCap },
-                    { id: 'knowledge', label: 'Knowledge Base', icon: Info },
+                    { id: 'analytics', label: 'Analytics', icon: BarChart3, color: 'text-violet-600' },
+                    { id: 'faqs', label: 'FAQs', icon: BookOpen, color: 'text-blue-600' },
+                    { id: 'admissions', label: 'Admissions', icon: GraduationCap, color: 'text-emerald-600' },
+                    { id: 'knowledge', label: 'Knowledge Base', icon: Info, color: 'text-rose-600' },
                   ].map(tab => (
                     <button
                       key={tab.id}
                       onClick={() => { setAdminTab(tab.id as any); if (tab.id === 'analytics') fetchAnalytics(); }}
                       className={cn(
-                        "px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all",
+                        "px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition-all duration-300",
                         adminTab === tab.id
-                          ? "bg-gradient-to-r from-violet-600 to-indigo-700 text-white shadow-md"
+                          ? "bg-gradient-to-r from-violet-600 to-indigo-700 text-white shadow-lg shadow-violet-500/25 scale-[1.02]"
                           : "text-black/40 hover:text-black hover:bg-black/5"
                       )}
                     >
-                      <tab.icon size={14} /> {tab.label}
+                      <tab.icon size={16} /> {tab.label}
                     </button>
                   ))}
                 </div>
 
                 {/* ── ANALYTICS TAB ── */}
                 {adminTab === 'analytics' && (
-                  <div className="space-y-6">
+                  <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
 
                     {/* Stats Grid */}
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                       {[
                         {
                           label: 'Total Queries',
                           value: analytics?.totalQueries || 0,
                           icon: MessageSquare,
-                          color: 'from-violet-500 to-purple-600',
+                          color: 'from-violet-600 to-indigo-600',
                           bg: 'bg-violet-50',
                           sub: 'All time chat logs',
                         },
@@ -816,7 +828,7 @@ export default function App() {
                           label: 'Total Users',
                           value: analytics?.totalUsers || 0,
                           icon: Users,
-                          color: 'from-blue-500 to-indigo-600',
+                          color: 'from-blue-600 to-cyan-600',
                           bg: 'bg-blue-50',
                           sub: 'Registered students',
                         },
@@ -824,7 +836,7 @@ export default function App() {
                           label: 'Courses Listed',
                           value: admissions.length,
                           icon: GraduationCap,
-                          color: 'from-emerald-500 to-teal-600',
+                          color: 'from-emerald-600 to-teal-600',
                           bg: 'bg-emerald-50',
                           sub: 'Active programs',
                         },
@@ -832,45 +844,52 @@ export default function App() {
                           label: 'FAQ Entries',
                           value: faqs.length,
                           icon: BookOpen,
-                          color: 'from-amber-500 to-orange-500',
+                          color: 'from-amber-500 to-orange-600',
                           bg: 'bg-amber-50',
-                          sub: 'Q&A in database',
+                          sub: 'Knowledge base',
                         },
                       ].map((stat, i) => (
                         <motion.div
                           key={i}
-                          initial={{ opacity: 0, y: 12 }}
+                          whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                          initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: i * 0.07 }}
-                          className="bg-white p-5 rounded-2xl shadow-sm border border-black/5 hover:shadow-md transition-all"
+                          transition={{ delay: i * 0.1 }}
+                          className="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl shadow-black/5 border border-black/5 hover:border-violet-200 transition-all group"
                         >
-                          <div className={cn("w-10 h-10 rounded-xl bg-gradient-to-br flex items-center justify-center text-white shadow-sm mb-3", stat.color)}>
-                            <stat.icon size={18} />
+                          <div className={cn("w-12 h-12 rounded-2xl bg-gradient-to-br flex items-center justify-center text-white shadow-lg mb-4 group-hover:scale-110 transition-transform duration-300", stat.color)}>
+                            <stat.icon size={22} />
                           </div>
-                          <h3 className="text-3xl font-black tracking-tight">{stat.value}</h3>
-                          <p className="text-xs font-bold text-black/60 mt-0.5">{stat.label}</p>
-                          <p className="text-[10px] text-black/30 mt-0.5">{stat.sub}</p>
+                          <div className="space-y-1">
+                            <h3 className="text-3xl font-black tracking-tight text-black/90">{stat.value}</h3>
+                            <p className="text-sm font-bold text-black/50">{stat.label}</p>
+                            <p className="text-[10px] font-bold text-black/30 uppercase tracking-wider mt-1">{stat.sub}</p>
+                          </div>
                         </motion.div>
                       ))}
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-6 gap-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                       {/* Sentiment Chart */}
-                      <div className="lg:col-span-1.5 bg-white p-6 rounded-2xl shadow-sm border border-black/5 flex flex-col items-center text-center">
-                        <h4 className="font-bold text-sm mb-1 self-start flex items-center gap-2">
-                          <Activity size={14} className="text-emerald-500" /> Chat Sentiment
-                        </h4>
-                        <p className="text-[11px] text-black/40 mb-6 self-start">Sentiment analysis of queries</p>
+                      <div className="lg:col-span-4 bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-xl shadow-black/5 border border-black/5 flex flex-col items-center">
+                        <div className="w-full flex items-center justify-between mb-8">
+                          <div>
+                            <h4 className="font-black text-sm tracking-tight flex items-center gap-2 text-black/80">
+                              <Activity size={16} className="text-violet-500" /> Chat Sentiment
+                            </h4>
+                            <p className="text-[11px] font-bold text-black/30 uppercase tracking-widest mt-0.5">Global Analysis</p>
+                          </div>
+                        </div>
 
                         {(analytics?.sentimentStats || []).length === 0 ? (
-                          <div className="flex-1 flex flex-col items-center justify-center text-black/20 gap-2 py-8">
-                            <PieChart size={32} />
-                            <p className="text-xs italic">No data yet</p>
+                          <div className="flex-1 flex flex-col items-center justify-center text-black/10 gap-4 py-12">
+                            <PieChart size={48} strokeWidth={1.5} />
+                            <p className="text-xs font-bold uppercase tracking-widest italic">No interactions yet</p>
                           </div>
                         ) : (
                           <>
-                            <div className="relative w-32 h-32 mb-6">
-                              <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                            <div className="relative w-48 h-48 mb-8 group">
+                              <svg className="w-full h-full -rotate-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 36 36">
                                 {(() => {
                                   let offset = 0;
                                   const total = analytics?.sentimentStats.reduce((acc, s) => acc + s.count, 0) || 1;
@@ -896,21 +915,21 @@ export default function App() {
                                 })()}
                               </svg>
                               <div className="absolute inset-0 flex items-center justify-center flex-col">
-                                <span className="text-lg font-black leading-none">{(analytics?.totalQueries || 0)}</span>
-                                <span className="text-[8px] font-black text-black/30 uppercase">TOTAL</span>
+                                <span className="text-4xl font-black leading-none text-black/80">{(analytics?.totalQueries || 0)}</span>
+                                <span className="text-[10px] font-black text-black/30 uppercase tracking-widest mt-1">TOTAL</span>
                               </div>
                             </div>
-                            <div className="grid grid-cols-1 gap-2 w-full">
+                            <div className="grid grid-cols-1 gap-3 w-full">
                               {analytics?.sentimentStats.map((s, i) => (
-                                <div key={i} className="flex items-center justify-between bg-[#F8F7FF] px-3 py-2 rounded-xl">
-                                  <div className="flex items-center gap-2">
+                                <div key={i} className="flex items-center justify-between bg-black/[0.02] px-4 py-3 rounded-2xl border border-black/[0.03]">
+                                  <div className="flex items-center gap-3">
                                     <div className={cn(
-                                      "w-2 h-2 rounded-full",
+                                      "w-3 h-3 rounded-full shadow-sm",
                                       s.sentiment === 'positive' ? 'bg-emerald-500' : s.sentiment === 'negative' ? 'bg-rose-500' : 'bg-indigo-500'
                                     )} />
-                                    <span className="text-xs font-bold capitalize">{s.sentiment}</span>
+                                    <span className="text-xs font-black capitalize text-black/70">{s.sentiment}</span>
                                   </div>
-                                  <span className="text-xs font-semibold capitalize text-black/60">{s.count}</span>
+                                  <span className="text-xs font-black text-black/40 bg-white px-2.5 py-1 rounded-lg shadow-sm border border-black/5">{s.count}</span>
                                 </div>
                               ))}
                             </div>
@@ -918,135 +937,116 @@ export default function App() {
                         )}
                       </div>
 
-                      {/* Course Seats Detailed List */}
-                      <div className="lg:col-span-3 bg-white p-6 rounded-2xl shadow-sm border border-black/5 flex flex-col">
-                        <div className="mb-4">
-                          <h4 className="font-bold text-sm mb-1 flex items-center gap-2">
-                            <Users size={14} className="text-indigo-500" /> Course Seat Details
-                          </h4>
-                          <p className="text-[11px] text-black/40">Current seat availability per program</p>
-                        </div>
-                        <div className="flex-1 overflow-y-auto max-h-[200px] pr-2 custom-scrollbar">
-                          <table className="w-full text-left">
-                            <thead className="sticky top-0 bg-white">
-                              <tr>
-                                <th className="pb-2 text-[10px] font-black text-black/40 uppercase tracking-widest">Course Name</th>
-                                <th className="pb-2 text-[10px] font-black text-black/40 uppercase tracking-widest text-right">Available Seats</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-black/5">
-                              {admissions.map((adm: any, i: number) => (
-                                <tr key={i} className="hover:bg-indigo-50/30 transition-colors">
-                                  <td className="py-2.5 text-xs font-bold text-black/70">{adm.course_name}</td>
-                                  <td className="py-2.5 text-xs font-black text-right">
-                                    <span className={cn(
-                                      "px-2 py-0.5 rounded-lg",
-                                      adm.available_seats > 20 ? "bg-emerald-50 text-emerald-600" :
-                                        adm.available_seats > 0 ? "bg-amber-50 text-amber-600" :
-                                          "bg-rose-50 text-rose-600"
-                                    )}>
-                                      {adm.available_seats}
-                                    </span>
-                                  </td>
-                                </tr>
-                              ))}
-                              {admissions.length === 0 && (
-                                <tr>
-                                  <td colSpan={2} className="py-8 text-center text-black/30 text-xs italic">No courses listed yet</td>
-                                </tr>
-                              )}
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-
-                      {/* Top Categories */}
-                      <div className="lg:col-span-1.5 bg-white p-6 rounded-2xl shadow-sm border border-black/5 flex flex-col">
-                        <div className="mb-4">
-                          <h4 className="font-bold text-sm mb-1 flex items-center gap-2">
-                            <TrendingUp size={14} className="text-orange-500" /> Top Categories
-                          </h4>
-                          <p className="text-[11px] text-black/40">Most frequent info types</p>
-                        </div>
-                        <div className="space-y-3">
-                          {(analytics?.topCategories || []).map((cat: any, i: number) => (
-                            <div key={i} className="group">
-                              <div className="flex justify-between items-end mb-1">
-                                <span className="text-xs font-bold text-black/70">{cat.name}</span>
-                                <span className="text-[10px] font-black text-black/30">{cat.count} items</span>
-                              </div>
-                              <div className="h-1.5 w-full bg-black/5 rounded-full overflow-hidden">
-                                <motion.div
-                                  initial={{ width: 0 }}
-                                  animate={{ width: `${(cat.count / (analytics?.topCategories[0]?.count || 1)) * 100}%` }}
-                                  className="h-full bg-gradient-to-r from-orange-400 to-amber-500"
-                                />
-                              </div>
+                      {/* Course Seats & Recent Logs */}
+                      <div className="lg:col-span-8 space-y-8">
+                        {/* Course Seats Detailed List */}
+                        <div className="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-xl shadow-black/5 border border-black/5 flex flex-col">
+                          <div className="flex items-center justify-between mb-6">
+                            <div>
+                              <h4 className="font-black text-sm tracking-tight flex items-center gap-2 text-black/80">
+                                <Users size={16} className="text-indigo-500" /> Course Vacancy
+                              </h4>
+                              <p className="text-[11px] font-bold text-black/30 uppercase tracking-widest mt-0.5">Real-time Seat availability</p>
                             </div>
-                          ))}
-                          {(analytics?.topCategories || []).length === 0 && (
-                            <div className="py-12 text-center text-black/20 italic text-xs">No categories tracked</div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Recent Logs Table */}
-                      <div className="bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden">
-                        <div className="px-6 py-4 border-b border-black/5 flex items-center justify-between">
-                          <div>
-                            <h4 className="font-bold text-sm flex items-center gap-2"><Clock size={14} className="text-violet-500" /> Recent Chat Logs</h4>
-                            <p className="text-[11px] text-black/40 mt-0.5">Last 10 conversations</p>
                           </div>
-                          <button onClick={fetchAnalytics} className="text-[11px] text-violet-600 font-bold hover:text-violet-800 flex items-center gap-1 bg-violet-50 px-3 py-1.5 rounded-lg transition-all">
-                            <RotateCcw size={11} /> Refresh
-                          </button>
+                          <div className="flex-1 overflow-y-auto max-h-[200px] pr-2 custom-scrollbar">
+                            <table className="w-full text-left">
+                              <thead className="sticky top-0 bg-white/95 backdrop-blur-sm z-10 border-b border-black/5">
+                                <tr>
+                                  <th className="pb-3 text-[10px] font-black text-black/40 uppercase tracking-widest">Program Name</th>
+                                  <th className="pb-3 text-[10px] font-black text-black/40 uppercase tracking-widest text-right">Available</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-black/[0.04]">
+                                {admissions.map((adm: any, i: number) => (
+                                  <tr key={i} className="hover:bg-indigo-50/50 transition-colors group">
+                                    <td className="py-3 text-xs font-bold text-black/70 group-hover:text-violet-600 transition-colors">{adm.course_name}</td>
+                                    <td className="py-3 text-right">
+                                      <span className={cn(
+                                        "px-3 py-1 rounded-xl text-[10px] font-black shadow-sm border",
+                                        adm.available_seats > 20 ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
+                                          adm.available_seats > 0 ? "bg-amber-50 text-amber-600 border-amber-100" :
+                                            "bg-rose-50 text-rose-600 border-rose-100"
+                                      )}>
+                                        {adm.available_seats} SEATS
+                                      </span>
+                                    </td>
+                                  </tr>
+                                ))}
+                                {admissions.length === 0 && (
+                                  <tr>
+                                    <td colSpan={2} className="py-12 text-center text-black/20 text-xs font-black uppercase tracking-widest italic">No vacancy data</td>
+                                  </tr>
+                                )}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-left">
-                            <thead>
-                              <tr className="bg-[#F8F7FF]">
-                                <th className="px-6 py-3 text-[10px] font-black text-black/40 uppercase tracking-widest">#</th>
-                                <th className="px-6 py-3 text-[10px] font-black text-black/40 uppercase tracking-widest">User Query</th>
-                                <th className="px-6 py-3 text-[10px] font-black text-black/40 uppercase tracking-widest">Sentiment</th>
-                                <th className="px-6 py-3 text-[10px] font-black text-black/40 uppercase tracking-widest">Time</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-black/5">
-                              {(analytics?.recentLogs || []).length === 0 && (
-                                <tr><td colSpan={4} className="px-6 py-8 text-center text-black/30 text-sm">No logs yet — start chatting!</td></tr>
-                              )}
-                              {analytics?.recentLogs.map((log: any, i: number) => (
-                                <motion.tr
-                                  key={i}
-                                  initial={{ opacity: 0 }}
-                                  animate={{ opacity: 1 }}
-                                  transition={{ delay: i * 0.04 }}
-                                  className="hover:bg-violet-50/40 transition-colors"
-                                >
-                                  <td className="px-6 py-3.5 text-xs font-bold text-black/20">{i + 1}</td>
-                                  <td className="px-6 py-3.5">
-                                    <p className="text-sm font-semibold text-black/80 truncate max-w-xs">{log.user_query}</p>
-                                    {log.bot_response && (
-                                      <p className="text-[11px] text-black/40 truncate max-w-xs mt-0.5">{log.bot_response?.slice(0, 80)}...</p>
-                                    )}
-                                  </td>
-                                  <td className="px-6 py-3.5">
-                                    <span className={cn(
-                                      "px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wide",
-                                      log.sentiment === 'positive' ? "bg-emerald-100 text-emerald-700" :
-                                        log.sentiment === 'negative' ? "bg-rose-100 text-rose-700" :
-                                          "bg-indigo-100 text-indigo-700"
-                                    )}>
-                                      {log.sentiment || 'neutral'}
-                                    </span>
-                                  </td>
-                                  <td className="px-6 py-3.5 text-xs text-black/40 font-medium whitespace-nowrap">
-                                    {log.timestamp ? new Date(log.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
-                                  </td>
-                                </motion.tr>
-                              ))}
-                            </tbody>
-                          </table>
+
+                        {/* Recent Logs Table */}
+                        <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-black/5 border border-black/5 overflow-hidden">
+                          <div className="px-8 py-6 border-b border-black/5 flex items-center justify-between bg-black/[0.01]">
+                            <div>
+                              <h4 className="font-black text-sm tracking-tight flex items-center gap-2 text-black/80">
+                                <Clock size={16} className="text-violet-500" /> Activity Stream
+                              </h4>
+                              <p className="text-[11px] font-bold text-black/30 uppercase tracking-widest mt-0.5">Last 10 user interactions</p>
+                            </div>
+                            <button onClick={fetchAnalytics} className="group relative">
+                              <div className="absolute -inset-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-300"></div>
+                              <div className="relative flex items-center gap-2 bg-white px-4 py-2 rounded-xl text-[11px] font-black text-violet-600 border border-violet-100 shadow-sm transition-all hover:scale-105 active:scale-95">
+                                <RotateCcw size={12} className="group-hover:rotate-180 transition-transform duration-500" /> REFRESH
+                              </div>
+                            </button>
+                          </div>
+                          <div className="overflow-x-auto min-h-[300px]">
+                            <table className="w-full text-left">
+                              <thead>
+                                <tr className="bg-black/[0.01]">
+                                  <th className="px-8 py-4 text-[10px] font-black text-black/40 uppercase tracking-widest">Query</th>
+                                  <th className="px-8 py-4 text-[10px] font-black text-black/40 uppercase tracking-widest">Sentiment</th>
+                                  <th className="px-8 py-4 text-[10px] font-black text-black/40 uppercase tracking-widest">Timestamp</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-black/[0.04]">
+                                {(analytics?.recentLogs || []).length === 0 && (
+                                  <tr><td colSpan={3} className="px-8 py-16 text-center text-black/20 text-sm font-black uppercase tracking-widest italic border-none">No live activity registered</td></tr>
+                                )}
+                                {analytics?.recentLogs.map((log: any, i: number) => (
+                                  <motion.tr
+                                    key={i}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ delay: i * 0.05 }}
+                                    className="hover:bg-violet-50/40 transition-colors group"
+                                  >
+                                    <td className="px-8 py-5">
+                                      <p className="text-sm font-bold text-black/70 group-hover:text-black transition-colors truncate max-w-sm">{log.user_query}</p>
+                                      {log.bot_response && (
+                                        <div className="flex items-center gap-2 mt-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
+                                          <div className="w-1.5 h-1.5 rounded-full bg-violet-400"></div>
+                                          <p className="text-[11px] font-medium text-black/50 truncate max-w-sm italic">{log.bot_response?.slice(0, 100)}...</p>
+                                        </div>
+                                      )}
+                                    </td>
+                                    <td className="px-8 py-5">
+                                      <span className={cn(
+                                        "px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-widest shadow-sm border",
+                                        log.sentiment === 'positive' ? "bg-emerald-50 text-emerald-600 border-emerald-100" :
+                                          log.sentiment === 'negative' ? "bg-rose-50 text-rose-600 border-rose-100" :
+                                            "bg-indigo-50 text-indigo-600 border-indigo-100"
+                                      )}>
+                                        {log.sentiment || 'neutral'}
+                                      </span>
+                                    </td>
+                                    <td className="px-8 py-5 text-[11px] font-black text-black/30 whitespace-nowrap uppercase tracking-tighter">
+                                      {log.timestamp ? new Date(log.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
+                                    </td>
+                                  </motion.tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1363,7 +1363,7 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
-      </main>
+      </main >
     </div >
   );
 }
